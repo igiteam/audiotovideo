@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<!-- saved from url=(0077)https://songdrop.fra1.cdn.digitaloceanspaces.com/rtx/audiovideoconverter.html -->
+<html lang="en" style="overflow-x: hidden;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio to Video Converter</title>
+
+    <meta name="description" content="Audio to Video Converter">
+    <link rel="icon" href="https://cdn.sdappnet.cloud/rtx/images/audiovideoconverter.png" type="image/png">
+    <link rel="apple-touch-icon" href="https://cdn.sdappnet.cloud/rtx/images/audiovideoconverter.png" sizes="180x180">
+    <link rel="icon" type="image/png" href="https://cdn.sdappnet.cloud/rtx/images/audiovideoconverter.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="https://cdn.sdappnet.cloud/rtx/images/audiovideoconverter.png" sizes="512x512">
+    <meta itemprop="name" content="Audio to Video Converter">
+    <meta itemprop="description" content="Audio to Video Converter">
+    <meta itemprop="image" content="https://cdn.sdappnet.cloud/rtx/images/audiovideoconverter-meta.png">
+    <meta property="og:title" content="Audio to Video Converter">
+    <meta property="og:description" content="Audio to Video Converter">
+    <meta property="og:image" content="https://cdn.sdappnet.cloud/rtx/images/audiovideoconverter-meta.png">
+    <meta property="og:url" content="">
+    <meta property="og:type" content="website">
+    <meta name="twitter:title" content="Audio to Video Converter">
+    <meta name="twitter:description" content="Audio to Video Converter">
+    <meta name="twitter:image" content="https://cdn.sdappnet.cloud/rtx/images/audiovideoconverter-meta.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="apple-touch-icon" href="https://cdn.sdappnet.cloud/rtx/images/audiovideoconverter.png" sizes="180x180">
+    <link rel="icon" type="image/png" href="https://cdn.sdappnet.cloud/rtx/images/audiovideoconverter.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="https://cdn.sdappnet.cloud/rtx/images/audiovideoconverter.png" sizes="512x512">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            padding: 20px;
+            max-width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0 30px 0;
+            border-bottom: 1px solid #333;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .subtitle {
+            font-size: clamp(0.8rem, 1.8vw, 1.1rem);
+            color: #aaa;
+            letter-spacing: 1px;
+        }
+
+        .main-content {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            margin-bottom: 30px;
+            min-height: 300px;
+            overflow: visible;
+        }
+
+        .drop-area-container {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drop-area {
+            background: #111;
+            border: 2px solid #333;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 250px;
+            box-sizing: border-box;
+        }
+
+        .drop-area:hover {
+            border-color: #666;
+            background: #1a1a1a;
+        }
+
+        .drop-area.drag-over {
+            border-color: #fff;
+            background: #222;
+        }
+
+        .drop-area.has-file {
+            border-color: #888;
+            background: #0f0f0f;
+        }
+
+        .icon {
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            margin-bottom: 10px;
+            color: #fff;
+            opacity: 0.7;
+        }
+
+        .drop-area h3 {
+            font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+            font-weight: 400;
+            margin-bottom: 8px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .drop-area p {
+            color: #888;
+            text-align: center;
+            margin-bottom: 5px;
+            font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+        }
+
+        .file-info {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 8px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            max-height: 100px;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+
+        .file-info img {
+            max-width: 60px;
+            max-height: 60px;
+            border: 1px solid #333;
+            margin-bottom: 5px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .file-info p {
+            color: #ccc;
+            font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+            margin: 2px 0;
+            text-align: center;
+            word-break: break-word;
+        }
+
+        .progress-section {
+            background: #111;
+            border: 1px solid #333;
+            padding: 15px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .progress-container {
+            display: none;
+        }
+
+        .progress-container.active {
+            display: block;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .progress-header h3 {
+            font-weight: 400;
+            color: #fff;
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+        }
+
+        .progress-bar {
+            height: 2px;
+            background: #333;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #fff;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+            color: #888;
+        }
+
+        .status-message {
+            margin-top: 10px;
+            padding: 10px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            color: #ccc;
+            font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+            text-align: center;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: 1px solid #333;
+            background: #111;
+            color: #fff;
+            font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        button:hover {
+            background: #222;
+            border-color: #666;
+        }
+
+        button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            border-color: #333;
+            background: #111;
+        }
+
+        .preview {
+            background: #111;
+            border: 1px solid #333;
+            padding: 15px;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .preview.active {
+            display: block;
+        }
+
+        .preview video {
+            width: 100%;
+            background: #000;
+            display: block;
+            margin: 0 auto;
+            border: 1px solid #333;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, .3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .auto-extracted {
+            background: #1a1a1a;
+            padding: 6px;
+            border: 1px solid #444;
+            margin-top: 6px;
+            font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+            color: #ccc;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .drop-area-title {
+            color: #fff;
+            margin-bottom: 8px;
+            font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        .preview-title {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .download-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+
+            header {
+                padding: 15px 0 20px 0;
+                margin-bottom: 20px;
+            }
+
+            .main-content {
+                gap: 10px;
+            }
+
+            .drop-area {
+                padding: 10px;
+                min-height: 200px;
+            }
+
+            .drop-area-title {
+                margin-bottom: 5px;
+            }
+
+            button {
+                min-width: 120px;
+                padding: 8px 15px;
+            }
+
+            .progress-section {
+                padding: 10px;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.7;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.7;
+            }
+        }
+
+        .auto-start-countdown {
+            animation: pulse 1s infinite;
+        }
+
+        .main-content,
+        .container,
+        body {
+            max-width: 100vw !important;
+        }
+    </style>
+</head>
+
+<body style="overflow-x: hidden;">
+    <div class="container">
+        <header>
+            <h1>AUDIO TO VIDEO CONVERTER</h1>
+            <p class="subtitle">DRAG &amp; DROP AUDIO AND IMAGE • AUTOMATIC CONVERSION</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Audio Drop Area - ALWAYS LEFT SIDE -->
+            <div class="drop-area-container" style="max-width: 930px; flex-basis: 930px;">
+                <div class="drop-area-title">AUDIO FILE</div>
+                <div class="drop-area" id="audioDropArea" data-type="audio">
+                    <div class="icon">🎵</div>
+                    <h3>Drop Audio File</h3>
+                    <p>MP3, WAV, M4A, etc.</p>
+                    <p><em>or click to browse</em></p>
+                    <input type="file" id="audioInput" class="file-input" accept="audio/*">
+                    <div class="file-info" id="audioInfo"></div>
+                </div>
+            </div>
+
+            <!-- Image Drop Area - ALWAYS RIGHT SIDE -->
+            <div class="drop-area-container" style="max-width: 930px; flex-basis: 930px;">
+                <div class="drop-area-title">ALBUM ART</div>
+                <div class="drop-area" id="imageDropArea" data-type="image">
+                    <div class="icon">🖼️</div>
+                    <h3>Drop Album Art</h3>
+                    <p>JPG, PNG, etc.</p>
+                    <p><em>or click to browse</em></p>
+                    <input type="file" id="imageInput" class="file-input" accept="image/*">
+                    <div class="file-info" id="imageInfo"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-header">
+                    <h3>PROCESSING</h3>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">
+                    <span>CREATING VIDEO</span>
+                    <span id="timeRemaining">--:--</span>
+                </div>
+                <div class="status-message" id="statusMessage">
+                    WAITING FOR FILES
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button id="startBtn" class="btn-primary" disabled="" onclick="startConversion()">
+                    <span class="btn-icon">▶</span>
+                    START CONVERSION
+                </button>
+                <button id="resetBtn" class="btn-secondary" onclick="resetAll()">
+                    <span class="btn-icon">↻</span>
+                    RESET
+                </button>
+            </div>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="preview" id="previewSection">
+            <div class="preview-title">VIDEO PREVIEW</div>
+            <video id="videoPreview" controls=""></video>
+            <div class="download-container">
+                <button id="downloadBtn" onclick="downloadVideo()">
+                    <span class="btn-icon">↓</span>
+                    DOWNLOAD VIDEO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        const state = {
+            audioFile: null,
+            imageFile: null,
+            extractedImage: null,
+            isProcessing: false,
+            videoBlob: null,
+            autoStartTimer: null,
+            animationId: null,
+            mediaRecorder: null,
+            stream: null,
+            timeoutId: null
+        };
+
+        // DOM Elements
+        const audioDropArea = document.getElementById('audioDropArea');
+        const imageDropArea = document.getElementById('imageDropArea');
+        const audioInput = document.getElementById('audioInput');
+        const imageInput = document.getElementById('imageInput');
+        const audioInfo = document.getElementById('audioInfo');
+        const imageInfo = document.getElementById('imageInfo');
+        const startBtn = document.getElementById('startBtn');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        const statusMessage = document.getElementById('statusMessage');
+        const previewSection = document.getElementById('previewSection');
+        const videoPreview = document.getElementById('videoPreview');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const timeRemaining = document.getElementById('timeRemaining');
+
+        // Initialize
+        init();
+
+        function init() {
+            setupDragAndDrop();
+            setupFileInputs();
+            updateUI();
+            setupResponsiveScaling();
+            checkMediaRecorderSupport();
+        }
+
+        function setupResponsiveScaling() {
+            window.addEventListener('resize', handleResize);
+            handleResize();
+        }
+
+        function handleResize() {
+            const mainContent = document.querySelector('.main-content');
+            const dropContainers = document.querySelectorAll('.drop-area-container');
+            const containerWidth = mainContent.clientWidth;
+            const availableWidth = containerWidth - 20;
+            const maxWidth = Math.floor(availableWidth / 2);
+
+            dropContainers.forEach(container => {
+                container.style.maxWidth = `${maxWidth}px`;
+                container.style.flexBasis = `${maxWidth}px`;
+            });
+
+            document.body.style.overflowX = 'hidden';
+            document.documentElement.style.overflowX = 'hidden';
+        }
+
+        function setupDragAndDrop() {
+            setupDropArea(audioDropArea, 'audio/*', handleAudioDrop);
+            setupDropArea(imageDropArea, 'image/*', handleImageDrop);
+        }
+
+        function setupDropArea(dropArea, acceptType, callback) {
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, preventDefaults, false);
+            });
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, unhighlight, false);
+            });
+
+            dropArea.addEventListener('drop', handleDrop, false);
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                if (files.length > 0) {
+                    callback(files[0]);
+                }
+            }
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            function highlight() {
+                dropArea.classList.add('drag-over');
+            }
+
+            function unhighlight() {
+                dropArea.classList.remove('drag-over');
+            }
+        }
+
+        function setupFileInputs() {
+            audioDropArea.addEventListener('click', () => audioInput.click());
+            imageDropArea.addEventListener('click', () => imageInput.click());
+
+            audioInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleAudioDrop(e.target.files[0]);
+                }
+            });
+
+            imageInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleImageDrop(e.target.files[0]);
+                }
+            });
+        }
+
+        async function handleAudioDrop(file) {
+            if (!file.type.startsWith('audio/')) {
+                showStatus('ERROR: NOT AN AUDIO FILE', 'error');
+                return;
+            }
+
+            state.audioFile = file;
+            audioDropArea.classList.add('has-file');
+
+            audioInfo.innerHTML = `
+                <p><strong>${file.name}</strong></p>
+                <p>${formatFileSize(file.size)} • ${file.type}</p>
+            `;
+
+            await extractAlbumArtFromAudio(file);
+            updateUI();
+        }
+
+        function handleImageDrop(file) {
+            if (!file.type.startsWith('image/')) {
+                showStatus('ERROR: NOT AN IMAGE FILE', 'error');
+                return;
+            }
+
+            state.imageFile = file;
+            imageDropArea.classList.add('has-file');
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imageInfo.innerHTML = `
+                    <img src="${e.target.result}" alt="Album Art">
+                    <p><strong>${file.name}</strong></p>
+                    <p>${formatFileSize(file.size)} • ${file.type}</p>
+                `;
+            };
+            reader.readAsDataURL(file);
+
+            state.extractedImage = null;
+            updateUI();
+        }
+
+        async function extractAlbumArtFromAudio(audioFile) {
+            try {
+                const audio = new Audio(URL.createObjectURL(audioFile));
+
+                if (audioFile.type === 'audio/mpeg' || audioFile.name.endsWith('.mp3')) {
+                    await extractID3Cover(audioFile);
+                }
+
+                await new Promise((resolve) => {
+                    audio.onloadedmetadata = () => {
+                        if (audio.mozGetMetadata) {
+                            const metadata = audio.mozGetMetadata();
+                            if (metadata && metadata.picture) {
+                                state.extractedImage = metadata.picture;
+                            }
+                        }
+                        resolve();
+                    };
+                    setTimeout(resolve, 1000);
+                });
+
+                URL.revokeObjectURL(audio.src);
+            } catch (error) {
+                console.log('No album art found');
+            }
+        }
+
+        async function extractID3Cover(audioFile) {
+            try {
+                const arrayBuffer = await audioFile.arrayBuffer();
+                const dataView = new DataView(arrayBuffer);
+
+                if (dataView.getUint32(0) === 0x494433) {
+                    const tagSize = getID3TagSize(dataView);
+                    let offset = 10;
+
+                    while (offset < tagSize + 10) {
+                        const frameID = String.fromCharCode(
+                            dataView.getUint8(offset),
+                            dataView.getUint8(offset + 1),
+                            dataView.getUint8(offset + 2),
+                            dataView.getUint8(offset + 3)
+                        );
+
+                        const frameSize = dataView.getUint32(offset + 4);
+
+                        if (frameID === 'APIC') {
+                            const mimeTypeStart = offset + 10;
+                            let mimeTypeEnd = mimeTypeStart;
+                            while (dataView.getUint8(mimeTypeEnd) !== 0 && mimeTypeEnd < offset + frameSize) {
+                                mimeTypeEnd++;
+                            }
+
+                            const mimeType = String.fromCharCode.apply(
+                                null,
+                                new Uint8Array(arrayBuffer, mimeTypeStart, mimeTypeEnd - mimeTypeStart)
+                            );
+
+                            const pictureType = dataView.getUint8(mimeTypeEnd + 1);
+                            if (pictureType === 0x03) {
+                                const pictureStart = mimeTypeEnd + 2;
+                                const pictureData = arrayBuffer.slice(pictureStart, offset + 10 + frameSize);
+                                const blob = new Blob([pictureData], { type: mimeType });
+
+                                state.extractedImage = blob;
+                                updateImageInfoWithExtractedArt(blob);
+                                break;
+                            }
+                        }
+                        offset += 10 + frameSize;
+                    }
+                }
+            } catch (error) {
+                console.log('ID3 parsing failed');
+            }
+        }
+
+        function getID3TagSize(dataView) {
+            let size = 0;
+            for (let i = 6; i < 10; i++) {
+                size = size * 128 + (dataView.getUint8(i) & 0x7F);
+            }
+            return size;
+        }
+
+        function updateImageInfoWithExtractedArt(blob) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imageInfo.innerHTML = `
+                    <img src="${e.target.result}" alt="Extracted Album Art">
+                    <p><strong>EXTRACTED FROM AUDIO</strong></p>
+                    <div class="auto-extracted">
+                        ALBUM ART AUTO-EXTRACTED
+                    </div>
+                `;
+
+                state.imageFile = blob;
+                imageDropArea.classList.add('has-file');
+                updateUI();
+            };
+            reader.readAsDataURL(blob);
+        }
+
+        function updateUI() {
+            const hasAudio = !!state.audioFile;
+            const hasImage = !!(state.imageFile || state.extractedImage);
+
+            startBtn.disabled = !hasAudio || !hasImage || state.isProcessing;
+
+            if (hasAudio && hasImage && !state.isProcessing) {
+                startAutoConversionCountdown();
+            } else {
+                clearAutoConversionCountdown();
+            }
+        }
+
+        function startAutoConversionCountdown() {
+            clearAutoConversionCountdown();
+
+            let countdown = 3;
+            statusMessage.textContent = `READY • AUTO-START IN ${countdown} SECONDS`;
+            statusMessage.classList.add('auto-start-countdown');
+
+            state.autoStartTimer = setInterval(() => {
+                countdown--;
+
+                if (countdown > 0) {
+                    statusMessage.textContent = `READY • AUTO-START IN ${countdown} SECONDS`;
+                } else {
+                    clearAutoConversionCountdown();
+                    if (!state.isProcessing && state.audioFile && (state.imageFile || state.extractedImage)) {
+                        startConversion();
+                    }
+                }
+            }, 1000);
+        }
+
+        function clearAutoConversionCountdown() {
+            if (state.autoStartTimer) {
+                clearInterval(state.autoStartTimer);
+                state.autoStartTimer = null;
+            }
+            statusMessage.classList.remove('auto-start-countdown');
+        }
+
+        async function startConversion() {
+            if (state.isProcessing) return;
+
+            clearAutoConversionCountdown();
+            state.isProcessing = true;
+            startBtn.disabled = true;
+            startBtn.innerHTML = '<span class="loading"></span> PROCESSING';
+            progressContainer.classList.add('active');
+
+            progressContainer.scrollIntoView({ behavior: 'smooth' });
+
+            console.log('=== Starting Conversion ===');
+            console.log('Audio file:', state.audioFile?.name);
+            console.log('Audio size:', state.audioFile?.size);
+            console.log('Image file:', state.imageFile?.name || 'Extracted image');
+
+            try {
+                const imageToUse = state.imageFile || state.extractedImage;
+
+                updateProgress(10, 'PREPARING AUDIO');
+
+                // Get audio duration
+                const audio = new Audio();
+                const duration = await new Promise((resolve) => {
+                    audio.onloadedmetadata = () => {
+                        console.log('Audio metadata loaded, duration:', audio.duration);
+                        resolve(audio.duration);
+                        URL.revokeObjectURL(audio.src);
+                    };
+                    audio.onerror = () => {
+                        console.log('Audio error, using fallback duration');
+                        resolve(30); // Fallback duration
+                        URL.revokeObjectURL(audio.src);
+                    };
+                    audio.src = URL.createObjectURL(state.audioFile);
+                });
+
+                console.log('Using duration:', duration, 'seconds');
+
+                updateProgress(20, 'CREATING VIDEO FRAMES');
+
+                // Create video
+                const videoBlob = await createAudioVideoSimple({
+                    audioBlob: state.audioFile,
+                    imageBlob: imageToUse,
+                    duration: duration
+                });
+
+                console.log('Video blob created successfully, size:', videoBlob.size);
+
+                state.videoBlob = videoBlob;
+
+                const videoUrl = URL.createObjectURL(videoBlob);
+                videoPreview.src = videoUrl;
+                previewSection.classList.add('active');
+
+                setTimeout(() => {
+                    previewSection.scrollIntoView({ behavior: 'smooth' });
+                }, 500);
+
+            } catch (error) {
+                console.error('Conversion error:', error);
+                showStatus(`ERROR: ${error.message}`, 'error');
+                cleanupResources();
+            } finally {
+                console.log('=== Conversion Finished ===');
+                state.isProcessing = false;
+                startBtn.disabled = false;
+                startBtn.innerHTML = '▶ START CONVERSION';
+            }
+        }
+
+        function cleanupResources() {
+            console.log('Cleaning up resources...');
+
+            // Cancel animation
+            if (state.animationId) {
+                cancelAnimationFrame(state.animationId);
+                console.log('Animation frame cancelled');
+                state.animationId = null;
+            }
+
+            // Stop media recorder if active
+            if (state.mediaRecorder) {
+                console.log('MediaRecorder state:', state.mediaRecorder.state);
+                try {
+                    if (state.mediaRecorder.state !== 'inactive') {
+                        state.mediaRecorder.stop();
+                        console.log('MediaRecorder stopped');
+                    }
+                } catch (e) {
+                    console.error('Error stopping MediaRecorder:', e);
+                }
+                state.mediaRecorder = null;
+            }
+
+            // Stop stream
+            if (state.stream) {
+                state.stream.getTracks().forEach(track => {
+                    console.log('Stopping track:', track.kind, track.readyState);
+                    track.stop();
+                });
+                state.stream = null;
+            }
+
+            // Clear timeout
+            if (state.timeoutId) {
+                clearTimeout(state.timeoutId);
+                console.log('Timeout cleared');
+                state.timeoutId = null;
+            }
+
+            // Clear auto-start timer
+            if (state.autoStartTimer) {
+                clearInterval(state.autoStartTimer);
+                state.autoStartTimer = null;
+            }
+
+            console.log('Cleanup complete');
+        }
+
+        function checkMediaRecorderSupport() {
+            console.log('Checking MediaRecorder support...');
+            console.log('MediaRecorder available:', typeof MediaRecorder !== 'undefined');
+
+            if (typeof MediaRecorder !== 'undefined') {
+                const types = [
+                    'video/webm;codecs=vp9,opus',
+                    'video/webm;codecs=vp8,opus',
+                    'video/webm;codecs=vp8',
+                    'video/webm',
+                    'video/mp4'
+                ];
+
+                types.forEach(type => {
+                    console.log(`${type}: ${MediaRecorder.isTypeSupported(type) ? 'SUPPORTED' : 'NOT SUPPORTED'}`);
+                });
+            }
+        }
+
+        async function createAudioVideoSimple({ audioBlob, imageBlob, duration = 30 }) {
+            console.log('Using simple video creation method');
+
+            try {
+                updateProgress(30, 'PREPARING MEDIA');
+
+                // Create a canvas
+                const canvas = document.createElement('canvas');
+                canvas.width = 1280;
+                canvas.height = 720;
+                const ctx = canvas.getContext('2d');
+
+                // Draw the album art on canvas - make it fill the height as a square
+                const albumArt = await createImageBitmap(imageBlob);
+                const squareSize = 720; // Use full video height as square size
+                const squareX = (1280 - squareSize) / 2; // Center horizontally
+                const squareY = 0; // Start from top
+
+                console.log('Image dimensions:', albumArt.width, 'x', albumArt.height);
+                console.log('Square size:', squareSize, 'Position:', squareX, squareY);
+
+                // Draw initial frame - fill entire canvas with black background
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, 1280, 720);
+
+                // Draw the album art as a square filling the height - NO shadow or border
+                ctx.drawImage(albumArt, squareX, squareY, squareSize, squareSize);
+
+                // OPTIONAL: Add a simple white border instead of shadow
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(squareX, squareY, squareSize, squareSize);
+
+                // Create a MediaStream from canvas
+                const stream = canvas.captureStream(25); // 25 fps
+                console.log('Stream created with', stream.getTracks().length, 'tracks');
+
+                // Find supported mime type
+                const mimeTypes = [
+                    'video/webm;codecs=vp9,opus',
+                    'video/webm;codecs=vp8,opus',
+                    'video/webm;codecs=vp8',
+                    'video/webm',
+                    'video/mp4'
+                ];
+
+                let selectedType = 'video/webm';
+                for (const type of mimeTypes) {
+                    if (MediaRecorder.isTypeSupported(type)) {
+                        selectedType = type;
+                        break;
+                    }
+                }
+
+                console.log('Using mime type:', selectedType);
+
+                // Create audio context for adding audio to video
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const audioBuffer = await audioContext.decodeAudioData(await audioBlob.arrayBuffer());
+
+                // Create destination for audio
+                const destination = audioContext.createMediaStreamDestination();
+
+                // Create audio source
+                const source = audioContext.createBufferSource();
+                source.buffer = audioBuffer;
+
+                // Connect source to destination
+                source.connect(destination);
+                source.start(0);
+
+                // Combine video and audio streams
+                const combinedStream = new MediaStream([
+                    ...stream.getVideoTracks(),
+                    ...destination.stream.getAudioTracks()
+                ]);
+
+                const mediaRecorder = new MediaRecorder(combinedStream, {
+                    mimeType: selectedType,
+                    videoBitsPerSecond: 2500000,
+                    audioBitsPerSecond: 128000
+                });
+
+                const chunks = [];
+
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data.size > 0) {
+                        chunks.push(e.data);
+                        console.log('Chunk added, size:', e.data.size, 'total chunks:', chunks.length);
+                    }
+                };
+
+                return new Promise((resolve, reject) => {
+                    let hasResolved = false;
+
+                    mediaRecorder.onstop = () => {
+                        console.log('MediaRecorder stopped, creating final blob...');
+                        try {
+                            const videoBlob = new Blob(chunks, { type: selectedType });
+                            console.log('Video blob created, size:', videoBlob.size, 'bytes');
+
+                            // Clean up
+                            stream.getTracks().forEach(track => {
+                                console.log('Stopping track:', track.kind);
+                                track.stop();
+                            });
+
+                            destination.stream.getTracks().forEach(track => track.stop());
+                            audioContext.close();
+                            source.stop();
+
+                            if (!hasResolved) {
+                                hasResolved = true;
+                                updateProgress(100, 'VIDEO CREATED');
+                                resolve(videoBlob);
+                            }
+                        } catch (error) {
+                            console.error('Error creating blob:', error);
+                            if (!hasResolved) {
+                                hasResolved = true;
+                                reject(error);
+                            }
+                        }
+                    };
+
+                    mediaRecorder.onerror = (e) => {
+                        console.error('MediaRecorder error:', e);
+                        if (!hasResolved) {
+                            hasResolved = true;
+                            reject(new Error('Failed to record video'));
+                        }
+                    };
+
+                    // Start recording
+                    console.log('Starting MediaRecorder with audio...');
+                    mediaRecorder.start(100); // Collect data every 100ms
+
+                    // Animate the canvas to keep the stream active
+                    let startTime = Date.now();
+                    let animationId;
+
+                    function animate() {
+                        const elapsed = (Date.now() - startTime) / 1000;
+
+                        // Redraw with slight animation
+                        ctx.fillStyle = '#000000';
+                        ctx.fillRect(0, 0, 1280, 720);
+
+                        // Draw the album art as a square filling the height
+                        ctx.drawImage(albumArt, squareX, squareY, squareSize, squareSize);
+
+                        // OPTIONAL: Add animated border effect (subtle pulse)
+                        const pulse = Math.sin(elapsed * 2) * 0.5 + 0.5;
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.2 + pulse * 0.1})`;
+                        ctx.lineWidth = 3;
+                        ctx.strokeRect(squareX, squareY, squareSize, squareSize);
+
+                        // Update progress
+                        const progress = 30 + (elapsed / duration) * 65; // 30% to 95%
+                        if (progress < 95) {
+                            updateProgress(Math.round(progress), `RECORDING ${Math.round((elapsed / duration) * 100)}%`);
+
+                            const remaining = duration - elapsed;
+                            timeRemaining.textContent = formatTime(remaining);
+                        }
+
+                        // Continue or stop
+                        if (elapsed < duration) {
+                            animationId = requestAnimationFrame(animate);
+                        } else {
+                            console.log('Duration reached, stopping MediaRecorder...');
+                            cancelAnimationFrame(animationId);
+
+                            if (mediaRecorder.state === 'recording') {
+                                mediaRecorder.stop();
+                            } else {
+                                console.log('MediaRecorder already stopped, creating blob...');
+                                // Create video from collected chunks
+                                if (chunks.length > 0) {
+                                    const videoBlob = new Blob(chunks, { type: selectedType });
+                                    if (!hasResolved) {
+                                        hasResolved = true;
+                                        updateProgress(100, 'VIDEO CREATED (FALLBACK)');
+                                        resolve(videoBlob);
+                                    }
+                                } else {
+                                    if (!hasResolved) {
+                                        hasResolved = true;
+                                        reject(new Error('No video data recorded'));
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Start animation
+                    animate();
+
+                    // Stop audio when duration is reached
+                    setTimeout(() => {
+                        source.stop();
+                    }, duration * 1000);
+
+                    // Safety timeout
+                    setTimeout(() => {
+                        if (!hasResolved) {
+                            console.log('Safety timeout reached');
+                            if (mediaRecorder.state === 'recording') {
+                                mediaRecorder.stop();
+                            }
+
+                            // Give time for onstop to fire
+                            setTimeout(() => {
+                                if (!hasResolved && chunks.length > 0) {
+                                    const videoBlob = new Blob(chunks, { type: selectedType });
+                                    console.log('Safety timeout blob created, size:', videoBlob.size);
+                                    hasResolved = true;
+                                    updateProgress(100, 'VIDEO CREATED (SAFETY)');
+                                    resolve(videoBlob);
+                                } else if (!hasResolved) {
+                                    hasResolved = true;
+                                    reject(new Error('Video creation timeout'));
+                                }
+                            }, 1000);
+                        }
+                    }, (duration * 1000) + 5000); // 5 second buffer
+
+                });
+
+            } catch (error) {
+                console.error('Error in simple video creation:', error);
+                throw error;
+            }
+        }
+
+        function updateProgress(percent, message) {
+            const clampedPercent = Math.min(100, Math.max(0, percent));
+            console.log(`Progress update: ${clampedPercent}% - ${message}`);
+            progressFill.style.width = `${clampedPercent}%`;
+            progressPercent.textContent = `${Math.round(clampedPercent)}%`;
+            showStatus(message, 'progress');
+        }
+
+        function showStatus(message, type = 'info') {
+            statusMessage.textContent = message;
+            statusMessage.style.color = type === 'error' ? '#ff4444' :
+                type === 'ready' ? '#44ff44' : '#ffffff';
+        }
+
+        function downloadVideo() {
+            if (!state.videoBlob || !state.audioFile) return;
+
+            const a = document.createElement('a');
+            const url = URL.createObjectURL(state.videoBlob);
+            a.href = url;
+
+            // Get the original audio file name without extension
+            let audioFileName = state.audioFile.name;
+            const lastDotIndex = audioFileName.lastIndexOf('.');
+            if (lastDotIndex !== -1) {
+                audioFileName = audioFileName.substring(0, lastDotIndex);
+            }
+
+            // Clean the filename (remove special characters)
+            audioFileName = audioFileName.replace(/[^a-zA-Z0-9\s\-_]/g, '');
+
+            // Determine file extension based on video blob type
+            let extension = 'mp4'; // Default to mp4
+            if (state.videoBlob.type.includes('webm')) {
+                extension = 'webm';
+            } else if (state.videoBlob.type.includes('mp4')) {
+                extension = 'mp4';
+            } else if (state.videoBlob.type.includes('ogg')) {
+                extension = 'ogv';
+            }
+
+            // Create the download filename
+            const downloadFileName = `${audioFileName}.${extension}`;
+
+            a.download = downloadFileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            console.log('Downloading video as:', downloadFileName);
+        }
+
+        function resetAll() {
+            clearAutoConversionCountdown();
+            cleanupResources();
+
+            state.audioFile = null;
+            state.imageFile = null;
+            state.extractedImage = null;
+            state.isProcessing = false;
+            state.videoBlob = null;
+            state.mediaRecorder = null;
+            state.stream = null;
+            state.animationId = null;
+            state.timeoutId = null;
+
+            audioDropArea.classList.remove('has-file');
+            imageDropArea.classList.remove('has-file');
+            progressContainer.classList.remove('active');
+            previewSection.classList.remove('active');
+
+            audioInfo.innerHTML = '';
+            imageInfo.innerHTML = '';
+
+            videoPreview.src = '';
+
+            updateProgress(0, 'WAITING FOR FILES');
+            showStatus('DRAG & DROP FILES TO BEGIN');
+            updateUI();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Utility functions
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        function formatTime(seconds) {
+            if (seconds < 0) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+    </script>
+
+
+</body></html>
